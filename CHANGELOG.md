@@ -1,3 +1,8 @@
+# 0.6.3-wip
+* Native digests, HMAC, signatures and the AES-CTR and AES-CBC streams copy
+  their input in bulk instead of an element at a time. Hashing on native
+  platforms is many times faster.
+
 # 0.6.2
 * Fixed incorrect RSA public exponents during native key generation on
   32-bit platforms.

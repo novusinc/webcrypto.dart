@@ -141,7 +141,7 @@ Stream<Uint8List> _aesCtrEncryptOrDecrypt(
         var i = 0; // Number of bytes consumed, after offset
         while (i < M) {
           final N = math.min(M - i, bufSize);
-          inData.setAll(0, data.skip(offset + i).take(N));
+          inData.setRange(0, N, data, offset + i);
 
           _checkOpIsOne(ssl.EVP_CipherUpdate(ctx, outBuf, outLen, inBuf, N));
           if (outLen.value > 0) {

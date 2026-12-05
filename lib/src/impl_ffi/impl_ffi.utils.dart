@@ -133,7 +133,9 @@ Future<void> _streamToUpdate<T, S extends ffi.NativeType>(
       var offset = 0;
       while (offset < data.length) {
         final N = math.min(data.length - offset, maxChunk);
-        bytes.setAll(0, data.skip(offset).take(N));
+        // One copy: going through `data.skip(offset).take(N)` reads the chunk
+        // an element at a time, which is many times slower than the hashing.
+        bytes.setRange(0, N, data, offset);
         _checkOp(update(ctx, ptr, N) == 1);
         offset += N;
       }

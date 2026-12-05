@@ -76,7 +76,7 @@ Stream<Uint8List> _aesCbcEncryptOrDecrypt(
       var offset = 0;
       while (offset < data.length) {
         final N = math.min(data.length - offset, bufSize);
-        inData.setAll(0, data.skip(offset).take(N));
+        inData.setRange(0, N, data, offset);
 
         _checkOpIsOne(ssl.EVP_CipherUpdate(ctx, outBuf, outLen, inBuf, N));
         if (outLen.value > 0) {
