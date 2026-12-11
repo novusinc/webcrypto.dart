@@ -44,8 +44,12 @@ Uint8List bigIntToUint8ListBigInteger(BigInt integer) {
   throw UnimplementedError('Only supports 65537 and 3 for now');
 }
 
-/// The `window` object.
-@JS()
+/// The global object: `window` on a page, `self` in a web worker or a service worker.
+///
+/// A worker has no `window`, so looking that name up there found nothing, and the first use of
+/// Web Crypto failed with a null check. `globalThis` is the same object on a page and the global
+/// scope of a worker, and `crypto` and `isSecureContext` are on both.
+@JS('globalThis')
 external JSWindow get window;
 
 /// https://developer.mozilla.org/en-US/docs/Web/API/Window
